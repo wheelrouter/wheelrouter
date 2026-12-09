@@ -1,0 +1,66 @@
+# HISTORICAL — not the current deployment path.
+#
+# Production runs on Cloudflare Workers: see wrangler.jsonc (worker `wheelrouter`,
+# Hyperdrive-bound Postgres, https://wheelrouter.com). This
+# file describes the Node/Nitro deploy shape (`pnpm build` -> apply migrations ->
+# `node .output/server/index.mjs`) that the Workers build replaced.
+#
+# It is kept for two reasons: scripts/check-deployment-readiness-contract.ts
+# still asserts the strings below, and it documents the full production env-var
+# surface (DATABASE_URL / MIGRATION_DATABASE_URL split, BYOK and observability
+# encryption keys, Stripe and provider secrets).
+#
+# CAUTION: this manifest declares `branch: codex` with
+# `autoDeployTrigger: checksPass`. If a Render service was ever created from it,
+# that service would still auto-deploy on pushes to `codex`. Confirm in the
+# Render dashboard that no such service exists before assuming this file is
+# inert. Nothing here is verified as running.
+services:
+  - type: web
+    name: ai-gateway
+    runtime: node
+    plan: free
+    region: singapore
+    repo: https://github.com/wheelrouter/wheelrouter
+    branch: codex
+    autoDeployTrigger: checksPass
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    startCommand: node scripts/apply-sql-migrations.mjs && node .output/server/index.mjs
+    healthCheckPath: /api/readiness
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.1
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: NITRO_HOST
+        value: 0.0.0.0
+      - key: DATABASE_URL
+        sync: false
+      - key: MIGRATION_DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: BETTER_AUTH_URL
+        sync: false
+      - key: BYOK_ENCRYPTION_KEY
+        generateValue: true
+      - key: OBSERVABILITY_ENCRYPTION_KEY
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: VITE_AUTH_SOCIAL_PROVIDERS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false

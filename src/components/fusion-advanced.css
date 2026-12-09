@@ -1,0 +1,79 @@
+/* Advanced request controls for the Model Fusion page. Styling mirrors the
+   existing .fusion-composer / .fusion-fuse-with tokens so the collapsible panel
+   blends into the fusion controls without touching the shared styles.css. */
+.fusion-advanced {
+  border: 1px solid #e4e6ec;
+  border-radius: 10px;
+  padding: 0;
+  background: #fff;
+}
+.fusion-advanced > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3a3f4a;
+  user-select: none;
+}
+.fusion-advanced > summary::-webkit-details-marker {
+  display: none;
+}
+.fusion-advanced > summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 8px;
+  color: #676b76;
+  transition: transform 0.15s ease;
+}
+.fusion-advanced[open] > summary::before {
+  transform: rotate(90deg);
+}
+.fusion-advanced-body {
+  display: grid;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+.fusion-advanced-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3a3f4a;
+}
+.fusion-advanced-field textarea,
+.fusion-advanced-field input {
+  border: 1px solid #e4e6ec;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 500;
+}
+.fusion-advanced-field textarea {
+  resize: vertical;
+  min-height: 48px;
+}
+.fusion-advanced-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fusion-advanced-reset {
+  justify-self: end;
+  border: 1px solid #e4e6ec;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3a3f4a;
+  cursor: pointer;
+}
+.fusion-advanced-reset:hover {
+  background: #f5f6f8;
+}
+@media (max-width: 560px) {
+  .fusion-advanced-grid {
+    grid-template-columns: 1fr;
+  }
+}

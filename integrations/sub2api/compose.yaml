@@ -1,0 +1,93 @@
+# Separate service boundary: no AI Gateway database, cache or ledger is reused.
+name: ai-gateway-sub2api
+services:
+  sub2api:
+    # Official v0.2.18 release; source revision is recorded in source.lock.json.
+    image: ghcr.io/wei-shaw/sub2api@sha256:468a0b0e541e4becc05f1cf57826159235ea27a49a09f3dc2da6a43fcc05a22d
+    pull_policy: if_not_present
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:8080"
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - app-data:/app/data
+    environment:
+      AUTO_SETUP: "true"
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8080"
+      SERVER_MODE: release
+      RUN_MODE: standard
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_USER: sub2api
+      DATABASE_PASSWORD: ${SUB2API_POSTGRES_PASSWORD:?Run init-local.py first}
+      DATABASE_DBNAME: sub2api
+      DATABASE_SSLMODE: disable
+      DATABASE_MAX_OPEN_CONNS: "10"
+      DATABASE_MAX_IDLE_CONNS: "5"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${SUB2API_REDIS_PASSWORD:?Run init-local.py first}
+      REDIS_DB: "0"
+      REDIS_POOL_SIZE: "32"
+      REDIS_MIN_IDLE_CONNS: "2"
+      ADMIN_EMAIL: ${SUB2API_ADMIN_EMAIL:?Run init-local.py first}
+      ADMIN_PASSWORD: ${SUB2API_ADMIN_PASSWORD:?Run init-local.py first}
+      JWT_SECRET: ${SUB2API_JWT_SECRET:?Run init-local.py first}
+      TOTP_ENCRYPTION_KEY: ${SUB2API_TOTP_ENCRYPTION_KEY:?Run init-local.py first}
+      TZ: UTC
+      SECURITY_URL_ALLOWLIST_ENABLED: "true"
+      SECURITY_URL_ALLOWLIST_ALLOW_INSECURE_HTTP: "false"
+      SECURITY_URL_ALLOWLIST_ALLOW_PRIVATE_HOSTS: "false"
+      SECURITY_URL_ALLOWLIST_UPSTREAM_HOSTS: api.openai.com,chatgpt.com,api.anthropic.com,claude.ai,generativelanguage.googleapis.com,cloudcode-pa.googleapis.com,ea-rnd-ychen-5761-resource.openai.azure.com
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "5", "-O", "/dev/null", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 90s
+    networks: [egress, data]
+  postgres:
+    image: public.ecr.aws/docker/library/postgres@sha256:54451ecb8ab38c24c3ec123f2fd501303a3a1856a5c66e98cecf2460d5e1e9d7
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sub2api
+      POSTGRES_DB: sub2api
+      POSTGRES_PASSWORD: ${SUB2API_POSTGRES_PASSWORD:?Run init-local.py first}
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sub2api", "-d", "sub2api"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [data]
+  redis:
+    image: public.ecr.aws/docker/library/redis@sha256:becdda6c7f4b3fb42e42fd7f120bbf5c54c4caaaf16f26da24e4563d2c1f0576
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${SUB2API_REDIS_PASSWORD:?Run init-local.py first}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --appendfsync everysec --requirepass \"$$REDISCLI_AUTH\""]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [data]
+networks:
+  egress: {}
+  data:
+    internal: true
+volumes:
+  app-data: {}
+  postgres-data: {}
+  redis-data: {}

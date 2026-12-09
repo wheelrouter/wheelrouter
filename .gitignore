@@ -1,0 +1,29 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.nitro
+.tanstack
+.wrangler
+.artifacts/cloudflare
+.artifacts/auth/
+.output
+.vinxi
+__unconfig*
+todos.json
+
+# Playwright MCP browser-test scratch (logs, screenshots, dumps)
+.playwright-mcp/
+
+# Local runtime diagnostics may contain environment values.
+.artifacts/automation/openrouter-vite-debug-hang.log
+
+# Never publish local provider credentials or generated acceptance data.
+.env.*
+!.env.example
+!.env.production.example
+!.env.sub2api.example
+.artifacts/
+preview.local/

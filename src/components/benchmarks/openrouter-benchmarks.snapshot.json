@@ -1,0 +1,440 @@
+{
+  "source": "https://openrouter.ai/benchmarks",
+  "capturedAt": "2026-09-15T02:05:12.255Z",
+  "evaluationCount": 2455032,
+  "lastRun": "2026-09-15",
+  "rows": [
+    {
+      "id": "tau2-bench-airline",
+      "href": "https://openrouter.ai/benchmarks/tau2-bench-airline",
+      "title": "τ²-Bench Airline",
+      "description": "Multi-turn service agents making tool calls under strict policy constraints.",
+      "category": "agents",
+      "modelCount": 123,
+      "lastRun": "2026-09-15",
+      "samples": [],
+      "quality": {
+        "value": "80.6%",
+        "labels": [
+          "Gemini 3.7 Flash"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/GoogleGemini.svg",
+            "alt": "Favicon for google"
+          }
+        ]
+      },
+      "value": {
+        "value": "$0.016",
+        "labels": [
+          "Gemma 4 31B"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/GoogleGemini.svg",
+            "alt": "Favicon for google"
+          }
+        ]
+      },
+      "speed": {
+        "value": "1.7m",
+        "labels": [
+          "Claude Opus 4.7"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "media/images",
+      "href": "https://openrouter.ai/benchmarks/media/images",
+      "title": "Image",
+      "description": "Image prompts built to fail: depth, direction, counting, and text in the frame.",
+      "category": "media",
+      "modelCount": 44,
+      "lastRun": null,
+      "samples": [
+        {
+          "src": "https://model-assets.openrouter.ai/model-examples/black-forest-labs/flux.2-flex/bd7caea3-323d-45e3-9bc8-505a9e3251c4/thumb-0.webp",
+          "alt": "Black Forest Labs: FLUX.2 Flex output for Full Wine Glass"
+        },
+        {
+          "src": "https://model-assets.openrouter.ai/model-examples/black-forest-labs/flux.2-klein-4b/38125161-905a-4458-ba78-7750102f53f3/thumb-0.webp",
+          "alt": "Black Forest Labs: FLUX.2 Klein 4B output for Closed Umbrellas"
+        },
+        {
+          "src": "https://model-assets.openrouter.ai/model-examples/black-forest-labs/flux.2-max/f092eb0b-d2c0-4f40-9d17-28a1c65c12b8/thumb-0.webp",
+          "alt": "Black Forest Labs: FLUX.2 Max output for Three Fingers"
+        }
+      ],
+      "quality": null,
+      "value": {
+        "value": "$0.010",
+        "labels": [
+          "Meta: Muse Image"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Meta.png",
+            "alt": "Favicon for meta"
+          }
+        ]
+      },
+      "speed": {
+        "value": "4s",
+        "labels": [
+          "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/GoogleGemini.svg",
+            "alt": "Favicon for google"
+          }
+        ]
+      }
+    },
+    {
+      "id": "media/videos",
+      "href": "https://openrouter.ai/benchmarks/media/videos",
+      "title": "Video",
+      "description": "Six seconds of video, held to one duration and resolution across every model.",
+      "category": "media",
+      "modelCount": 24,
+      "lastRun": null,
+      "samples": [
+        {
+          "src": "https://model-assets.openrouter.ai/model-examples/alibaba/happyhorse-1.0-20260624/4f68052f-1715-4b44-a490-d54dd55d50df/thumb-0.webp",
+          "alt": "Alibaba: HappyHorse 1.0 output for Traffic Light"
+        },
+        {
+          "src": "https://model-assets.openrouter.ai/model-examples/alibaba/happyhorse-1.1-20260624/3f145477-022d-43d0-bef4-4b705d4b5d1f/thumb-0.webp",
+          "alt": "Alibaba: HappyHorse 1.1 output for Five Candles"
+        },
+        {
+          "src": "https://model-assets.openrouter.ai/model-examples/alibaba/wan-2.6-20260327/9d12dcd7-d43d-4739-ba72-43f1f551dbe6/thumb-0.webp",
+          "alt": "Alibaba: Wan 2.6 output for Wrong-Way Escalator"
+        }
+      ],
+      "quality": null,
+      "value": {
+        "value": "$0.24",
+        "labels": [
+          "ByteDance: Seedance 2.0 Mini"
+        ],
+        "icons": [
+          {
+            "src": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://seed.bytedance.com/&size=256",
+            "alt": "Favicon for bytedance"
+          }
+        ]
+      },
+      "speed": {
+        "value": "56s",
+        "labels": [
+          "MiniMax: H3 Max"
+        ],
+        "icons": [
+          {
+            "src": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://minimaxi.com/&size=256",
+            "alt": "Favicon for minimax"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpqa-diamond",
+      "href": "https://openrouter.ai/benchmarks/gpqa-diamond",
+      "title": "GPQA Diamond",
+      "description": "Graduate-level science questions that resist retrieval and reward careful reasoning.",
+      "category": "reasoning",
+      "modelCount": 131,
+      "lastRun": "2026-09-15",
+      "samples": [],
+      "quality": {
+        "value": "94.4%",
+        "labels": [
+          "Gemini 3.1 Pro Preview"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/GoogleGemini.svg",
+            "alt": "Favicon for google"
+          }
+        ]
+      },
+      "value": {
+        "value": "$0.030",
+        "labels": [
+          "MiniMax M3"
+        ],
+        "icons": [
+          {
+            "src": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://minimaxi.com/&size=256",
+            "alt": "Favicon for minimax"
+          }
+        ]
+      },
+      "speed": {
+        "value": "31s",
+        "labels": [
+          "Claude Fable 5.1"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "browsecomp",
+      "href": "https://openrouter.ai/benchmarks/browsecomp",
+      "title": "BrowseComp",
+      "description": "Hard-to-locate facts on the live web, scored on persistent multi-step research.",
+      "category": "search",
+      "modelCount": 4,
+      "lastRun": "2026-08-18",
+      "samples": [],
+      "quality": {
+        "value": "89.0%",
+        "labels": [
+          "Perplexity",
+          "Claude Opus 5 · high"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      },
+      "value": {
+        "value": "$0.99",
+        "labels": [
+          "Perplexity",
+          "Claude Opus 5 · high"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      },
+      "speed": {
+        "value": "1.9m",
+        "labels": [
+          "Perplexity",
+          "Claude Opus 5 · high"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deepsearchqa",
+      "href": "https://openrouter.ai/benchmarks/deepsearchqa",
+      "title": "DeepSearchQA",
+      "description": "Questions whose answers are lists, scored for exhaustive retrieval with no padding.",
+      "category": "search",
+      "modelCount": 4,
+      "lastRun": "2026-08-18",
+      "samples": [],
+      "quality": {
+        "value": "77.0%",
+        "labels": [
+          "Parallel",
+          "Claude Opus 5 · high"
+        ],
+        "icons": [
+          {
+            "src": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://parallel.ai/&size=256",
+            "alt": "Favicon for Parallel"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      },
+      "value": {
+        "value": "$0.10",
+        "labels": [
+          "Perplexity",
+          "GPT-5.6 Luna · xhigh"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/OpenAI.svg",
+            "alt": "Favicon for openai"
+          }
+        ]
+      },
+      "speed": {
+        "value": "1.6m",
+        "labels": [
+          "Perplexity",
+          "GPT-5.6 Luna · xhigh"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/OpenAI.svg",
+            "alt": "Favicon for openai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hle",
+      "href": "https://openrouter.ai/benchmarks/hle",
+      "title": "HLE",
+      "description": "Humanity's Last Exam as a search benchmark: expert questions answered with live search.",
+      "category": "search",
+      "modelCount": 2,
+      "lastRun": "2026-08-17",
+      "samples": [],
+      "quality": {
+        "value": "77.4%",
+        "labels": [
+          "Perplexity",
+          "Claude Opus 5 · high"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      },
+      "value": {
+        "value": "$0.16",
+        "labels": [
+          "Perplexity",
+          "Claude Opus 5 · high"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      },
+      "speed": {
+        "value": "48s",
+        "labels": [
+          "Perplexity",
+          "Claude Opus 5 · high"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/Anthropic.svg",
+            "alt": "Favicon for anthropic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "widesearch",
+      "href": "https://openrouter.ai/benchmarks/widesearch",
+      "title": "WideSearch",
+      "description": "Fill an entire table; answer-item accuracy scores partial matches.",
+      "category": "search",
+      "modelCount": 4,
+      "lastRun": "2026-08-18",
+      "samples": [],
+      "quality": {
+        "value": "84.0%",
+        "labels": [
+          "Perplexity",
+          "GPT-5.6 Sol · high"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/OpenAI.svg",
+            "alt": "Favicon for openai"
+          }
+        ]
+      },
+      "value": {
+        "value": "$0.063",
+        "labels": [
+          "Perplexity",
+          "GPT-5.6 Luna · xhigh"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/OpenAI.svg",
+            "alt": "Favicon for openai"
+          }
+        ]
+      },
+      "speed": {
+        "value": "1.9m",
+        "labels": [
+          "Perplexity",
+          "GPT-5.6 Sol · high"
+        ],
+        "icons": [
+          {
+            "src": "https://openrouter.ai/images/icons/Perplexity.png",
+            "alt": "Favicon for Perplexity"
+          },
+          {
+            "src": "https://openrouter.ai/images/icons/OpenAI.svg",
+            "alt": "Favicon for openai"
+          }
+        ]
+      }
+    }
+  ]
+}

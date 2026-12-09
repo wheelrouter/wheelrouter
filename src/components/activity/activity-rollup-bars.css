@@ -1,0 +1,110 @@
+.activity-rollup-bars {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.activity-rollup-metric {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.activity-rollup-metric button {
+  padding: 5px 9px;
+  border: 1px solid var(--aa-hairline);
+  border-radius: 999px;
+  color: var(--aa-muted);
+  background: var(--aa-panel);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.activity-rollup-metric button[aria-pressed='true'] {
+  border-color: var(--aa-accent);
+  color: var(--aa-ink);
+}
+
+.activity-rollup-card {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--aa-hairline);
+  border-radius: var(--aa-radius);
+  background: var(--aa-panel);
+}
+
+.activity-rollup-card header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.activity-rollup-card h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.activity-rollup-card header > span {
+  color: var(--aa-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.activity-rollup-card ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity-rollup-card li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.activity-rollup-label {
+  overflow: hidden;
+  color: var(--aa-ink);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-rollup-card strong {
+  color: var(--aa-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-rollup-track {
+  grid-column: 1 / -1;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--aa-hairline-soft);
+}
+
+.activity-rollup-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--aa-accent);
+}
+
+@media (max-width: 800px) {
+  .activity-rollup-bars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

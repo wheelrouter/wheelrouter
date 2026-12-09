@@ -1,0 +1,70 @@
+# Test money only: dedicated volumes and INTERNAL network, no real providers.
+name: wheelrouter-core-sandbox
+services:
+  sub2api:
+    image: ai-gateway/sub2api:881f3202694c6bc932446931a30c27d9675178b9
+    pull_policy: never
+    volumes: ["app-data:/app/data", "./.sandbox-tls/cert.pem:/fixture-ca/cert.pem:ro"]
+    environment:
+      AUTO_SETUP: "true"
+      SERVER_HOST: "0.0.0.0"
+      SERVER_PORT: "8080"
+      SERVER_MODE: release
+      RUN_MODE: standard
+      DATABASE_HOST: postgres
+      DATABASE_USER: sandbox
+      DATABASE_PASSWORD: sandbox-fixture-only
+      DATABASE_DBNAME: sandbox
+      DATABASE_SSLMODE: disable
+      REDIS_HOST: redis
+      ADMIN_EMAIL: admin@sandbox.wheelrouter.invalid
+      ADMIN_PASSWORD: sandbox-fixture-admin-not-a-real-secret
+      JWT_SECRET: sandbox-fixture-jwt-00000000000000000000000000000000
+      TOTP_ENCRYPTION_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      SECURITY_URL_ALLOWLIST_ENABLED: "true"
+      SECURITY_URL_ALLOWLIST_ALLOW_INSECURE_HTTP: "true"
+      SECURITY_URL_ALLOWLIST_ALLOW_PRIVATE_HOSTS: "true"
+      SECURITY_URL_ALLOWLIST_UPSTREAM_HOSTS: fixture
+      SSL_CERT_FILE: /fixture-ca/cert.pem
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [sandbox]
+  fixture:
+    image: public.ecr.aws/docker/library/node@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+    command: ["node", "/fixture/upstream.mjs"]
+    read_only: true
+    volumes: ["./sandbox-upstream.mjs:/fixture/upstream.mjs:ro", "./.sandbox-tls:/fixture/tls:ro"]
+    networks: [sandbox]
+  ingress:
+    image: public.ecr.aws/docker/library/node@sha256:b6f26b36c8ff49624cfdac716b8ea1138d606df02586a77d364bb5536a634f85
+    command: ["node", "/fixture/ingress.mjs"]
+    read_only: true
+    ports: ["127.0.0.1:8091:8080"]
+    volumes: ["./sandbox-ingress.mjs:/fixture/ingress.mjs:ro"]
+    networks: [sandbox, ingress]
+  postgres:
+    image: public.ecr.aws/docker/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: sandbox
+      POSTGRES_PASSWORD: sandbox-fixture-only
+      POSTGRES_DB: sandbox
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sandbox", "-d", "sandbox"]
+      interval: 2s
+      retries: 30
+    networks: [sandbox]
+  redis:
+    image: public.ecr.aws/docker/library/redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+    networks: [sandbox]
+networks:
+  sandbox: { internal: true }
+  ingress: {}
+volumes:
+  app-data: {}
+  postgres-data: {}

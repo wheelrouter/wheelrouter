@@ -1,0 +1,121 @@
+.site-shell:has(.fusion-reference-page) { max-width:none; width:100%; padding:56px 0 0; }
+.fusion-reference-page.fusion-page { --fusion-border:#e8e8ed; width:100%; max-width:none; margin:0; padding:0; display:grid; grid-template-columns:246px minmax(0,1fr); gap:0; min-height:calc(100dvh - 56px); font-size:14px; background:#fff; }
+.fusion-reference-page.is-collapsed { grid-template-columns:50px minmax(0,1fr); }
+.fusion-reference-page button { cursor:pointer; }
+.fusion-reference-page button:disabled { cursor:not-allowed; opacity:.5; }
+.fusion-reference-page button:focus-visible,.fusion-reference-page a:focus-visible,.fusion-reference-page select:focus-visible { outline:2px solid var(--brand-light); outline-offset:3px; }
+.fusion-sidebar { border-right:1px solid var(--fusion-border); padding:15px 10px; height:calc(100dvh - 56px); position:sticky; top:56px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.fusion-sidebar-head { display:flex; align-items:center; justify-content:space-between; min-height:28px; margin-bottom:8px; }
+.fusion-sidebar-head strong { font-size:15px; font-weight:500; }
+.fusion-sidebar button { color:#45444a; background:transparent; border:0; border-radius:5px; padding:5px; }
+.fusion-sidebar-head button { display:grid; place-items:center; }
+.fusion-sidebar .fusion-new-run { display:flex; align-items:center; gap:8px; border:1px solid var(--fusion-border); width:100%; font-size:13px; padding:6px 9px; }
+.fusion-new-run kbd { margin-left:auto; color:#888; font-size:11px; }
+.fusion-run-search { border:1px solid var(--fusion-border); border-radius:5px; display:flex; align-items:center; gap:8px; padding:5px 9px; color:#999; }
+.fusion-run-search input { border:0; outline:0; background:transparent; min-width:0; width:100%; font-size:13px; padding:0; }
+.fusion-run-list { border-top:1px solid var(--fusion-border); margin-top:14px; padding:24px 8px 0; flex:1; overflow:auto; }
+.fusion-run-list small { color:#777; font-size:12px; display:block; margin-bottom:24px; }
+.fusion-run-list p { margin:40px 0 0; font-size:12px; text-align:center; color:#888; }
+.fusion-run-list button { display:block; text-align:left; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:8px; font-size:13px; }
+.fusion-run-list button[aria-current] { background:var(--brand-wash); color:var(--brand-link); }
+.fusion-history-note { font-size:10px; color:#999; padding:5px; }
+.is-collapsed .fusion-sidebar { padding:15px 7px; }
+.is-collapsed .fusion-sidebar-head { justify-content:center; }
+.is-collapsed .fusion-sidebar .fusion-new-run { border:0; padding:7px; }
+.fusion-workspace { min-width:0; width:min(100%,1080px); margin:0 auto; padding:76px 36px 56px; }
+.fusion-reference-page .fusion-pg-head { gap:8px; margin:0 auto 32px; }
+.fusion-reference-page .fusion-pg-head h1 { font-size:30px; letter-spacing:-.8px; line-height:1.2; display:flex; align-items:center; justify-content:center; gap:9px; margin:0; }
+.fusion-beta { font-size:11px; line-height:16px; background:#e8edff; color:#2863b3; border:1px solid #d8e2fb; border-radius:6px; padding:0 8px; letter-spacing:0; font-weight:500; }
+.fusion-reference-page .fusion-pg-head .muted { font-size:13px; color:#78787e; margin:0; }
+.fusion-reference-page .fusion-pg-controls { display:flex; flex-direction:column; gap:0; width:min(100%,700px); margin:0 auto; padding:0; border-radius:12px; overflow:hidden; box-shadow:0 1px 3px #00000008; }
+.fusion-reference-page .fusion-preset-row { padding:12px 15px 6px; gap:4px; }
+.fusion-reference-page .fusion-preset-row button { background:transparent; color:#666; font-size:13px; font-weight:400; padding:7px 12px; border:0; }
+.fusion-reference-page .fusion-preset-row button.is-active { background:#090b0f; color:white; }
+.fusion-reference-page .fusion-model-chips { padding:9px 15px; gap:6px; }
+.fusion-control-label,.fusion-reference-page .fusion-fuse-with { font-size:12px; color:#777; }
+.fusion-reference-page .fusion-model-chip { font-size:12px; padding:5px 8px; border-radius:6px; background:#fafafa; gap:5px; }
+.fusion-model-chip .chat-model-icon { width:15px; height:15px; }
+.fusion-reference-page .fusion-model-chip button { font-size:14px; padding:0 1px; }
+.fusion-reference-page .fusion-add-model { font-size:12px; padding:5px 8px; font-weight:400; color:#777; border-color:#e3e3e9; }
+.fusion-reference-page .fusion-fuse-with { padding:5px 15px 13px; gap:10px; margin:0; }
+.fusion-reference-page .fusion-fuse-with select { background:#fafafa; border:1px solid #eee; font-size:12px; border-radius:5px; padding:4px 7px; max-width:75%; color:#333; }
+.fusion-reference-page .fusion-composer { gap:0; border-top:1px solid var(--fusion-border); }
+.fusion-reference-page .fusion-composer textarea { padding:17px 16px; height:154px; min-height:110px; border:0; border-radius:0; resize:vertical; box-shadow:none; outline:0; background:#fafafa; font-size:14px; }
+.fusion-composer-toolbar { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--fusion-border); padding:10px 15px; gap:10px; }
+.fusion-composer-toolbar>div { display:flex; align-items:center; gap:16px; min-width:0; }
+.fusion-composer-toolbar button,.fusion-composer-toolbar a { display:grid; place-items:center; color:#888; background:none; border:0; padding:3px; }
+.fusion-composer-toolbar span { font-size:10px; color:#999; }
+.fusion-composer-toolbar .fusion-send { padding:0; min-width:30px; width:30px; height:30px; border-radius:5px; background:var(--brand-action); color:white; }
+.fusion-cost-details,.fusion-developer-details { max-width:700px; margin:14px auto 0; color:#777; font-size:12px; }
+.fusion-cost-details>summary,.fusion-developer-details>summary { cursor:pointer; width:fit-content; }
+.fusion-reference-page .fusion-run-estimate { margin-top:12px; }
+.fusion-reference-page .fusion-run-blocker { max-width:700px; margin:10px auto; font-size:12px; }
+.fusion-reference-page .fusion-empty { padding:0; margin:10px 0; text-align:center; }
+.fusion-reference-page .fusion-empty p { font-size:11px; color:#999; }
+.fusion-reference-page .fusion-result,.fusion-reference-page .fusion-candidates { margin-top:28px; }
+.fusion-developer-details { margin-top:20px; }
+.fusion-developer-details .fusion-flow { margin-top:20px; }
+.fusion-model-picker { width:min(620px,calc(100vw - 32px)); max-height:75dvh; padding:18px; border:1px solid #e6e6eb; border-radius:12px; box-shadow:0 20px 50px #0003; color:#333; }
+.fusion-model-picker::backdrop { background:#0007; }
+.fusion-model-picker header { display:flex; justify-content:space-between; gap:15px; }
+.fusion-model-picker h2 { font-size:18px; margin:0 0 5px; }
+.fusion-model-picker p,.fusion-model-picker>small { font-size:12px; color:#888; }
+.fusion-model-picker header button { background:none; border:0; color:#555; align-self:flex-start; padding:3px; }
+.fusion-model-picker>label { display:flex; align-items:center; gap:8px; border:1px solid #ddd; border-radius:6px; padding:8px 10px; margin:12px 0; }
+.fusion-model-picker input { border:0; outline:0; min-width:0; width:100%; font:inherit; }
+.fusion-picker-list { margin-top:12px; max-height:45dvh; overflow:auto; }
+.fusion-picker-list button { display:flex; align-items:center; gap:10px; width:100%; background:transparent; color:#333; border:0; padding:9px; text-align:left; border-radius:5px; }
+.fusion-picker-list button:hover { background:var(--brand-wash); }
+.fusion-picker-list small { display:block; color:#999; font-size:10px; margin-top:3px; }
+@media(max-width:900px) {
+  .site-shell:has(.fusion-reference-page) { padding:0; }
+  .fusion-reference-page.fusion-page { grid-template-columns:46px minmax(0,1fr); min-height:calc(100dvh - 56px); }
+  .fusion-sidebar { width:46px; height:calc(100dvh - 56px); top:0; padding:12px 6px; }
+  .fusion-reference-page:not(.is-collapsed) .fusion-sidebar { position:fixed; left:0; top:56px; bottom:0; z-index:130; width:245px; background:#fff; box-shadow:12px 0 25px #0002; }
+  .fusion-workspace { grid-column:2; padding:38px 12px 36px; }
+  .fusion-reference-page .fusion-pg-head { margin-bottom:22px; gap:10px; }
+  .fusion-reference-page .fusion-pg-head h1 { font-size:23px; gap:6px; letter-spacing:-.5px; }
+  .fusion-reference-page .fusion-pg-head .muted { font-size:12px; }
+  .fusion-reference-page .fusion-preset-row { padding:10px 8px 5px; gap:0; flex-wrap:nowrap; }
+  .fusion-reference-page .fusion-preset-row button { padding:7px 9px; font-size:11px; }
+  .fusion-reference-page .fusion-model-chips { padding:8px 10px; }
+  .fusion-reference-page .fusion-fuse-with { padding:7px 10px 12px; }
+  .fusion-reference-page .fusion-model-chip { max-width:100%; }
+  .fusion-reference-page .fusion-composer textarea { height:175px; }
+  .fusion-composer-toolbar { padding:10px; }
+  .fusion-composer-toolbar>div { gap:12px; }
+  .fusion-composer-toolbar span { font-size:9px; }
+  .fusion-history-note { margin-top:auto; }
+}
+.fusion-reference-page button { min-height:0; }
+.fusion-reference-page .fusion-new-run { font-weight:400; }
+.fusion-reference-page .fusion-pg-head h1 { font-weight:650; font-size:32px; }
+.fusion-reference-page .fusion-add-model { background:#fff; border:1px dashed #e3e3e9; }
+.fusion-reference-page .fusion-model-chip button { width:auto; min-width:0; height:auto; border-radius:0; }
+.fusion-reference-page .fusion-empty { border:0; background:none; }
+@media(max-width:900px) { .fusion-reference-page .fusion-pg-head h1 { font-size:23px; } }
+.is-collapsed .fusion-new-run span { display:none; }
+@media(max-width:900px) {
+  .fusion-reference-page.fusion-page,.fusion-reference-page.is-collapsed { grid-template-columns:minmax(0,1fr); }
+  .fusion-reference-page.is-collapsed .fusion-sidebar { position:static; width:100%; height:44px; flex-direction:row; align-items:center; padding:8px 14px; border-right:0; border-bottom:1px solid var(--fusion-border); gap:8px; }
+  .fusion-reference-page.is-collapsed .fusion-sidebar-head { margin:0; min-height:0; }
+  .fusion-reference-page.is-collapsed .fusion-new-run { width:auto; padding:3px; }
+  .is-collapsed .fusion-new-run span { display:inline; font-size:11px; color:#999; }
+  .is-collapsed .fusion-new-run>svg { display:none; }
+  .fusion-workspace { grid-column:1; padding:56px 14px 36px; }
+  .fusion-reference-page .fusion-pg-head { margin-bottom:28px; }
+  .fusion-reference-page .fusion-pg-head h1 { font-size:28px; }
+  .fusion-reference-page .fusion-pg-head .muted { max-width:290px; margin:0 auto; }
+  .fusion-reference-page .fusion-composer textarea { height:160px; }
+}
+@media(max-width:900px) {
+  .fusion-reference-page .fusion-pg-head h1 { font-size:32px; }
+  .fusion-reference-page .fusion-pg-head .muted { font-size:14px; }
+  .fusion-reference-page .fusion-preset-row button { font-size:13px; padding:7px 11px; }
+  .fusion-reference-page .fusion-model-chip,.fusion-reference-page .fusion-add-model,.fusion-reference-page .fusion-fuse-with,.fusion-reference-page .fusion-fuse-with select,.fusion-control-label { font-size:13px; }
+  .fusion-reference-page .fusion-composer textarea { font-size:16px; }
+  .fusion-composer-toolbar span { font-size:10px; }
+  .is-collapsed .fusion-new-run span { font-size:13px; }
+}
+.fusion-reference-page.fusion-page { background:#fcfcfe; }
+.fusion-reference-page .fusion-pg-controls { border-color:#d7d7de; }

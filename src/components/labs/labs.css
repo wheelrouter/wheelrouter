@@ -1,0 +1,20 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("/fonts/plus-jakarta-sans-latin-variable.woff2") format("woff2"); font-style: normal; font-weight: 200 800; font-display: swap; }
+.site-shell:has(> .labs-reference-page) { background: #fcfcfe; }
+.labs-reference-page { font-family: "Plus Jakarta Sans", "Geist Variable", sans-serif; width: 100%; max-width: 1024px; margin: 0 auto; padding: 64px 24px 48px; box-sizing: border-box; color: #101416; }
+.labs-reference-heading h1 { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 650; line-height: 32px; margin: 0 0 8px; letter-spacing: -.4px; }
+.labs-reference-heading p { margin: 0; color: #66686b; font-size: 14px; line-height: 21px; }
+.labs-reference-page section { margin-top: 32px; }
+.labs-reference-page h2 { margin: 0 0 16px; font-size: 20px; font-weight: 550; line-height: 24px; letter-spacing: -.3px; }
+.labs-experiment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.labs-experiment-grid .labs-experiment-card { display: block; padding: 24px; border: 1px solid #e4e4e7; border-radius: 8px; background: #fff; color: inherit; text-decoration: none; box-shadow: none; font-weight: 400; transition: background-color .15s; }
+.labs-experiment-grid .labs-experiment-card:hover { background: #f7f7f9; }
+.labs-experiment-card:focus-visible { outline: 2px solid var(--brand-action); outline-offset: 3px; }
+.labs-experiment-card > svg { display: block; width: 24px; height: 24px; margin-bottom: 12px; color: var(--brand-link); stroke-width: 1.7; }
+.labs-experiment-card h3 { margin: 0; font-size: 16px; line-height: 20px; font-weight: 600; letter-spacing: -.15px; }
+.labs-experiment-card p { margin: 8px 0 0; font-size: 14px; line-height: 18px; color: #66686b; }
+.dark .site-shell:has(> .labs-reference-page) { background: #141418; }
+.dark .labs-reference-page { color: #eeeef2; }
+.dark .labs-reference-heading p, .dark .labs-experiment-card p { color: #aaaab4; }
+.dark .labs-experiment-grid .labs-experiment-card { background: #1b1b21; border-color: #35353e; }
+.dark .labs-experiment-grid .labs-experiment-card:hover { background: #25252d; }
+@media(max-width:640px) { .labs-reference-page { padding: 32px 20px 40px; } .labs-experiment-grid { grid-template-columns: 1fr; } }

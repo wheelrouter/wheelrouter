@@ -1,0 +1,585 @@
+/*
+ * Onboarding wizard — step BODY styles (sub-project A).
+ *
+ * Scope: the body content of Step1..Step5 (StepWelcome/StepApiKey/StepBilling/
+ * StepSurvey/StepDone). Modal chrome / stepper / footer live in wizard-shell.css
+ * (owned by @Frontend-Shell) — do not duplicate those here.
+ *
+ * Integrated by Tech Lead (task #4) since the step squad's connection dropped
+ * before writing this file. Palette mirrors wizard-shell.css / the chat module:
+ * ink #1b1c22, muted #6b6f7b, hairline #e2e3e9 / #eef0f4, surface #f8f8fa,
+ * accent indigo #625df5 (hover #514cf0, tint #eef0ff).
+ */
+
+/* ---- shared step scaffold ---------------------------------------------- */
+.onboarding-step {
+  color: #1b1c22;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.onboarding-step-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.onboarding-step-header-centered {
+  align-items: center;
+  text-align: center;
+}
+
+.onboarding-step-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.onboarding-step-subhead {
+  color: #6b6f7b;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.onboarding-step-footer {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.onboarding-step-footer-end {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.onboarding-step-footer-split {
+  justify-content: space-between;
+}
+
+.onboarding-inline-hint {
+  color: #6b6f7b;
+  font-size: 13px;
+}
+
+/* ---- buttons ----------------------------------------------------------- */
+.onboarding-primary-button,
+.onboarding-secondary-button,
+.onboarding-tertiary-button {
+  align-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 8px;
+  justify-content: center;
+  line-height: 1;
+  padding: 12px 20px;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease;
+}
+
+.onboarding-primary-button {
+  background: var(--brand-action);
+  border: 1px solid var(--brand-light);
+  color: #ffffff;
+}
+
+.onboarding-primary-button:hover:not(:disabled) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+
+.onboarding-secondary-button {
+  background: #ffffff;
+  border: 1px solid #d8dae2;
+  color: #3a3d47;
+}
+
+.onboarding-secondary-button:hover:not(:disabled) {
+  background: #f3f4f8;
+}
+
+.onboarding-tertiary-button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--brand-link);
+}
+
+.onboarding-tertiary-button:hover:not(:disabled) {
+  background: var(--brand-wash);
+}
+
+.onboarding-primary-button:disabled,
+.onboarding-secondary-button:disabled,
+.onboarding-tertiary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.onboarding-skip-link {
+  background: transparent;
+  border: 0;
+  color: #6b6f7b;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 140ms ease;
+}
+
+.onboarding-skip-link:hover:not(:disabled) {
+  color: #3a3d47;
+}
+
+.onboarding-skip-link:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* ---- generic form fields (step 3) -------------------------------------- */
+.onboarding-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.onboarding-field-label {
+  color: #3a3d47;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.onboarding-field-input {
+  background: #ffffff;
+  border: 1px solid #d8dae2;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #1b1c22;
+  font-size: 15px;
+  padding: 11px 13px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+  width: 100%;
+}
+
+.onboarding-field-input:focus {
+  border-color: var(--brand-light);
+  box-shadow: 0 0 0 3px rgb(var(--brand-rgb) / 0.16);
+  outline: none;
+}
+
+/* ---- Step 1: welcome + account type ------------------------------------ */
+.onboarding-value-cards {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.onboarding-value-card {
+  background: #f8f8fa;
+  border: 1px solid #eef0f4;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.onboarding-value-card-icon {
+  align-items: center;
+  background: var(--brand-wash);
+  border-radius: 8px;
+  color: var(--brand-link);
+  display: inline-flex;
+  height: 32px;
+  justify-content: center;
+  width: 32px;
+}
+
+.onboarding-value-card-title {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.onboarding-value-card-body {
+  color: #6b6f7b;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.onboarding-account-type {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.onboarding-account-type-prompt {
+  color: #1b1c22;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.onboarding-account-type-options {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.onboarding-account-type-option {
+  background: #ffffff;
+  border: 1px solid #d8dae2;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  text-align: left;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.onboarding-account-type-option:hover {
+  border-color: var(--brand-border);
+}
+
+.onboarding-account-type-option[data-selected='true'] {
+  background: #f5f4ff;
+  border-color: var(--brand-light);
+  box-shadow: 0 0 0 1px var(--brand-light);
+}
+
+.onboarding-account-type-label {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.onboarding-account-type-hint {
+  color: #6b6f7b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ---- Step 2: API key reveal + code sample ------------------------------ */
+.onboarding-key-panel {
+  background: #f8f8fa;
+  border: 1px solid #eef0f4;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+}
+
+.onboarding-key-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.onboarding-key-field-label {
+  color: #6b6f7b;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.onboarding-workspace-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.onboarding-key-value-wrap {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.onboarding-key-value {
+  background: #ffffff;
+  border: 1px solid #e2e3e9;
+  border-radius: 8px;
+  color: #1b1c22;
+  flex: 1 1 auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 14px;
+  overflow-x: auto;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.onboarding-key-value[data-onboarding-key-revealed='true'] {
+  border-color: var(--brand-light);
+}
+
+.onboarding-key-copy-button {
+  align-items: center;
+  background: var(--brand-action);
+  border: 1px solid var(--brand-light);
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+  padding: 9px 12px;
+  transition: background-color 140ms ease;
+}
+
+.onboarding-key-copy-button:hover {
+  background: var(--brand-hover);
+}
+
+.onboarding-key-warning {
+  align-items: center;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  color: #9a3412;
+  display: flex;
+  font-size: 13px;
+  font-weight: 500;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.onboarding-key-note {
+  color: #6b6f7b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.onboarding-code-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.onboarding-code-sample-headline {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0;
+}
+
+.onboarding-code-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.onboarding-code-tab {
+  background: transparent;
+  border: 1px solid #e2e3e9;
+  border-radius: 8px;
+  color: #6b6f7b;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.onboarding-code-tab[data-active='true'] {
+  background: var(--brand-wash);
+  border-color: var(--brand-light);
+  color: var(--brand-link);
+}
+
+.onboarding-code-block-wrap {
+  position: relative;
+}
+
+.onboarding-code-block {
+  background: #1b1c22;
+  border-radius: 12px;
+  color: #e6e7ec;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+  overflow-x: auto;
+  padding: 16px 18px;
+}
+
+.onboarding-code-block code {
+  font: inherit;
+}
+
+.onboarding-code-copy-button {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 6px;
+  padding: 6px 10px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  transition: background-color 140ms ease;
+}
+
+.onboarding-code-copy-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.onboarding-code-note {
+  color: #6b6f7b;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---- Step 3: billing --------------------------------------------------- */
+.onboarding-billing-cancelled-note {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  color: #9a3412;
+  font-size: 13px;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.onboarding-billing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.onboarding-billing-stripe-note {
+  align-items: center;
+  color: #6b6f7b;
+  display: flex;
+  font-size: 13px;
+  gap: 6px;
+  margin: 0;
+}
+
+.onboarding-billing-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+/* ---- Step 4: survey ---------------------------------------------------- */
+.onboarding-survey-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.onboarding-survey-option {
+  background: #ffffff;
+  border: 1px solid #d8dae2;
+  border-radius: 10px;
+  color: #1b1c22;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 12px;
+  text-align: center;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.onboarding-survey-option:hover {
+  border-color: var(--brand-border);
+}
+
+.onboarding-survey-option[data-selected='true'] {
+  background: #f5f4ff;
+  border-color: var(--brand-light);
+  box-shadow: 0 0 0 1px var(--brand-light);
+  font-weight: 650;
+}
+
+/* ---- Step 5: done ------------------------------------------------------ */
+.onboarding-done-check {
+  align-items: center;
+  background: #ecfdf5;
+  border-radius: 999px;
+  color: #16a34a;
+  display: inline-flex;
+  height: 56px;
+  justify-content: center;
+  width: 56px;
+}
+
+.onboarding-summary {
+  background: #f8f8fa;
+  border: 1px solid #eef0f4;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+}
+
+.onboarding-summary-row {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+
+.onboarding-summary-row + .onboarding-summary-row {
+  border-top: 1px solid #eef0f4;
+}
+
+.onboarding-summary-label {
+  color: #6b6f7b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.onboarding-summary-value {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.onboarding-summary-value code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.onboarding-done-actions {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---- responsive -------------------------------------------------------- */
+@media (max-width: 640px) {
+  .onboarding-value-cards,
+  .onboarding-survey-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-account-type-options {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-step-title {
+    font-size: 20px;
+  }
+}

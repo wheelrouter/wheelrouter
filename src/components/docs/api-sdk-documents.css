@@ -1,0 +1,16 @@
+.dq-article h3 { font-size: 18px; font-weight: 550; margin: 20px 0 10px; }
+.dq-article ul { padding-left: 22px; margin: 14px 0; }
+.dq-article li { margin: 7px 0; }
+.dq-article li a { color: var(--dq-purple); text-decoration: underline; text-underline-offset: 3px; }
+.dq-document-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0 28px; }
+.dq-document-table th, .dq-document-table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--dq-border); vertical-align: top; }
+.dq-document-table th { font-weight: 500; }
+.dq-document-table td:first-child, .dq-document-table th:first-child { padding-left: 0; }
+.dq-document-table code { font-size: 13px; }
+.dq-reference-appendix { border-top: 1px solid var(--dq-border); padding-top: 20px; margin: 30px 0; }
+.dq-reference-appendix summary { cursor: pointer; font-weight: 500; }
+.dq-reference-appendix > article { margin: 30px 0; }
+.dq-reference-appendix .api-card-grid, .dq-reference-appendix .api-endpoint-map { display: block; }
+.dq-reference-appendix .api-card { background: transparent; border: 0; box-shadow: none; padding: 12px 0; }
+.dq-reference-appendix pre { max-width: 100%; overflow-x: auto; }
+.dq-reference-appendix .api-parameter-table { overflow-x: auto; }

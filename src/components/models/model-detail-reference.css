@@ -1,0 +1,303 @@
+/* Detail scope is independent of catalog styles and the shared site shell. */
+.site-shell:has(> .discovery-model-detail) {
+  max-width: none;
+  padding: 56px 0 0;
+  background: #fcfcfd;
+}
+.discovery-model-detail {
+  max-width: 1300px;
+  padding: 26px 30px 72px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+}
+.discovery-model-detail .discovery-model-detail-hero {
+  gap: 20px;
+  padding-bottom: 24px;
+}
+.discovery-model-detail .discovery-model-detail-heading {
+  gap: 10px;
+}
+.discovery-model-detail .discovery-model-detail-heading h1 {
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.discovery-model-detail .discovery-model-detail-heading .model-avatar {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  margin-top: 3px;
+}
+.discovery-model-detail .discovery-model-id {
+  margin-top: 7px;
+}
+.discovery-model-detail .discovery-model-id code {
+  font: inherit;
+}
+.discovery-model-detail .discovery-model-detail-actions {
+  align-self: start;
+  gap: 8px;
+}
+.discovery-model-detail .discovery-model-detail-actions .button-link {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.discovery-model-detail .discovery-model-description {
+  max-width: 1080px;
+}
+.discovery-model-detail .discovery-model-description p {
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-line-clamp: 2;
+}
+.discovery-model-detail .discovery-model-summary {
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+.discovery-model-detail .discovery-model-summary article {
+  align-content: start;
+  min-height: 62px;
+  gap: 6px;
+  padding: 10px 12px;
+  background: transparent;
+}
+.discovery-model-detail .discovery-model-summary article > span {
+  font-size: 10px;
+  font-weight: 500;
+}
+.discovery-model-detail .discovery-model-summary article > strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.discovery-model-detail .discovery-model-pricing-summary dl {
+  gap: 2px;
+}
+.discovery-model-detail .discovery-model-pricing-summary dl div {
+  gap: 6px;
+  grid-template-columns: auto 1fr;
+}
+.discovery-model-detail .discovery-model-pricing-summary dd,
+.discovery-model-detail .discovery-model-pricing-summary dt {
+  font-size: 11px;
+  font-weight: 500;
+}
+.discovery-model-detail .discovery-model-availability {
+  max-width: none;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+.discovery-model-detail .discovery-model-availability span {
+  font-weight: 500;
+}
+.discovery-model-detail .discovery-model-detail-body {
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 28px;
+  padding-top: 25px;
+}
+.discovery-model-detail .discovery-model-detail-nav > a,
+.discovery-model-detail .discovery-model-detail-nav button {
+  font-size: 13px;
+  min-height: 34px;
+  padding: 7px 10px;
+}
+.discovery-model-detail .discovery-detail-section-heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.discovery-model-detail .discovery-detail-section-heading p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.discovery-model-detail .discovery-provider-table th button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  font: inherit;
+  font-weight: 500;
+  min-height: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+.discovery-model-detail .discovery-provider-table th button:focus-visible {
+  outline: 2px solid var(--brand-action);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .site-shell:has(> .discovery-model-detail) {
+    padding-top: 0;
+  }
+  .discovery-model-detail {
+    padding: 20px 16px 48px;
+  }
+  .discovery-model-detail .discovery-model-detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .discovery-model-detail .discovery-model-detail-actions {
+    justify-content: flex-start;
+  }
+  .discovery-model-detail .discovery-model-detail-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .discovery-model-detail .discovery-model-detail-nav {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 5px;
+  }
+  .discovery-model-detail .discovery-model-detail-nav > a,
+  .discovery-model-detail .discovery-model-detail-nav button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+  .discovery-model-detail
+    .discovery-model-detail-nav
+    > a.discovery-model-all-models {
+    border-top: 0;
+    margin: 0;
+    padding: 7px 10px;
+  }
+  .discovery-model-detail .discovery-model-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .discovery-model-detail .discovery-model-pricing-summary {
+    grid-column: 1 / -1;
+  }
+}
+.discovery-model-detail .discovery-model-id .discovery-model-pin {
+  border-color: transparent;
+  background: transparent;
+}
+.discovery-model-detail .discovery-model-pin[aria-pressed="true"] {
+  color: var(--brand-link);
+}
+.discovery-model-detail .discovery-extra-prices {
+  font-size: 10px;
+}
+.discovery-model-detail .discovery-extra-prices summary {
+  cursor: pointer;
+  color: #74717b;
+}
+.discovery-model-detail .discovery-extra-prices[open] dl {
+  margin-top: 8px;
+}
+.discovery-model-detail .discovery-provider-table-wrap {
+  padding: 12px;
+  background: transparent;
+}
+.discovery-model-detail .discovery-provider-table {
+  min-width: 660px;
+}
+.discovery-model-detail .discovery-provider-table th,
+.discovery-model-detail .discovery-provider-table td {
+  padding: 10px;
+  font-size: 12px;
+}
+.discovery-model-detail .discovery-provider-table th:first-child,
+.discovery-model-detail .discovery-provider-table td:first-child {
+  min-width: 120px;
+}
+.discovery-model-mobile-nav {
+  display: none;
+}
+@media (max-width: 760px) {
+  .discovery-model-detail {
+    padding-bottom: 100px;
+  }
+  .discovery-model-detail .discovery-model-detail-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    background: #fcfcfd;
+    border-top: 1px solid #e7e7eb;
+  }
+  .discovery-model-detail .discovery-model-detail-actions > :last-child {
+    display: none;
+  }
+  .discovery-model-detail .discovery-model-pricing-summary {
+    grid-column: auto;
+  }
+  .discovery-model-detail .discovery-model-detail-nav {
+    display: block;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .discovery-model-detail .discovery-model-detail-nav > a {
+    display: none;
+  }
+  .discovery-model-mobile-nav {
+    display: block;
+  }
+  .discovery-model-mobile-nav select {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid #e7e7eb;
+    border-radius: 6px;
+    background: #fff;
+    color: #202127;
+    font: inherit;
+    padding: 8px 12px;
+  }
+}
+.discovery-model-detail .model-description-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.discovery-model-detail .model-description-text.is-expanded {
+  display: block;
+}
+.discovery-model-detail .model-description-text p {
+  display: block;
+  overflow: visible;
+  margin: 0 0 8px;
+}
+.discovery-model-detail .model-description-text a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.discovery-model-detail .model-description-text code {
+  font-size: 0.95em;
+}
+.discovery-model-detail
+  .discovery-model-detail-actions[data-embeddings="true"]
+  > :not(:last-child) {
+  display: none;
+}
+@media (max-width: 760px) {
+  .discovery-model-detail
+    .discovery-model-detail-actions[data-embeddings="true"] {
+    position: static;
+    display: flex;
+    padding: 0;
+    border: 0;
+  }
+  .discovery-model-detail
+    .discovery-model-detail-actions[data-embeddings="true"]
+    > :last-child {
+    display: inline-flex;
+  }
+}
+.discovery-model-detail .discovery-model-pricing-summary dt {
+  white-space: nowrap;
+}

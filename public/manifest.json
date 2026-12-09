@@ -1,0 +1,25 @@
+{
+  "short_name": "WheelRouter",
+  "name": "WheelRouter",
+  "icons": [
+    {
+      "src": "brand/wheelrouter-mark-orange.svg?v=velocity-1",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#f06424",
+  "background_color": "#ffffff"
+}

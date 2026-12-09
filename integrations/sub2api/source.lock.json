@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/Wei-Shaw/sub2api.git",
+  "commit": "ac1b8f1271be0d674fa6f074403c1410f30a3a81",
+  "tree": "b8f6fc0a057767f7949ffff066141221ec1e2d19",
+  "commit_date": "2026-10-24",
+  "license": "LGPL-3.0",
+  "go": "1.27.3",
+  "files": {
+    "LICENSE": "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b",
+    "Dockerfile": "8d9add88aab078840b48a5a056611a348bd2e17b91b3f35ff1a2827946b9fe6a",
+    "backend/go.mod": "adf5c15bf5fb54d5957279d0fcaf7281f49651a754c9deb89fed0f44a8799135",
+    "backend/go.sum": "b17668c6300c04027bd397650e60e28e514dc4abb9ab113e3cea634fdd708109",
+    "frontend/package.json": "b9b0f9906decc591868a5e5836906521219aa866b857a03c59ba1c189b38a52c",
+    "frontend/pnpm-lock.yaml": "f8db731dbe42ac0e796312724424b826817ca528ad847c8aa1aad7193c908f30"
+  },
+  "version": "0.2.18",
+  "deployment": {
+    "type": "upstream-release-image",
+    "image": "ghcr.io/wei-shaw/sub2api@sha256:468a0b0e541e4becc05f1cf57826159235ea27a49a09f3dc2da6a43fcc05a22d",
+    "arm64_manifest": "sha256:c97aec3dca03f4cbf657baa1bed3cdf190d9bf0f6515bc5e4bb254bd25c248a2"
+  }
+}

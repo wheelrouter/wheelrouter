@@ -1,0 +1,75 @@
+.site-footer {
+  width: 100%;
+  border-top: 1px solid #e8e8ed;
+  color: #707178;
+  background: #fbfbfd;
+}
+.site-footer-inner {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px 64px;
+  box-sizing: border-box;
+}
+.site-footer .site-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #121517;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 650;
+  letter-spacing: -.45px;
+  white-space: nowrap;
+}
+.site-footer-brand svg { color: var(--brand-link); flex-shrink: 0; }
+.site-footer-brand-column p {
+  margin: 16px 0 0;
+  color: #8b8c92;
+  font-size: 12px;
+  line-height: 20px;
+}
+.site-footer nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.site-footer nav h2 {
+  margin: 0 0 12px;
+  color: #141719;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.site-footer a {
+  color: inherit;
+  font-size: 14px;
+  line-height: 32px;
+  font-weight: 400;
+  text-decoration: none;
+}
+.site-footer nav a:hover { color: var(--brand-hover); }
+.site-footer a:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 4px; border-radius: 2px; }
+.dark .site-footer { background: #141419; border-color: #2c2c34; color: #a7a7b2; }
+.dark .site-footer :is(.site-footer-brand, nav h2) { color: #ededf3; }
+.dark .site-footer-brand-column p { color: #91919e; }
+.dark .site-footer nav a:hover { color: var(--brand-border); }
+@media (max-width: 760px) {
+  .site-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding: 40px 24px 48px; }
+  .site-footer-brand-column { grid-column: 1 / -1; }
+}
+/* The homepage owns its shell padding; let the shared footer span that shell. */
+.home-page:has(> .site-footer) { padding-bottom: 0; }
+.home-page > .site-footer { width: calc(100% + 72px); margin-inline: -36px; }
+@media (max-width: 760px) {
+  .home-page > .site-footer { width: calc(100% + 36px); margin-inline: -18px; }
+}
+@media (max-width: 640px) {
+  .home-page > .site-footer { width: calc(100% + 28px); margin-inline: -14px; }
+}

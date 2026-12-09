@@ -1,0 +1,11 @@
+.workspace-files-panel select { max-width: 100%; min-width: 180px; margin-left: 8px; padding: 7px 10px; border: 1px solid var(--border, #e5e7eb); border-radius: 6px; background: var(--background, white); color: inherit; }
+.workspace-files-panel .workspace-inline-actions { flex-wrap: wrap; }
+.workspace-files-panel input[type="file"] { max-width: 100%; font-size: 13px; }
+.workspace-files-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.workspace-files-table th, .workspace-files-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border, #e5e7eb); }
+.workspace-files-table th { font-weight: 500; color: var(--muted-foreground, #6b7280); }
+.workspace-files-table td:first-child { overflow-wrap: anywhere; max-width: 280px; }
+.workspace-files-table td:last-child { text-align: right; white-space: nowrap; }
+.workspace-files-table button { padding: 4px 7px; color: inherit; border: 1px solid var(--border, #e5e7eb); border-radius: 4px; margin-left: 5px; }
+.workspace-files-panel button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 640px) { .workspace-files-table { min-width: 540px; } .workspace-files-panel select { display: block; margin: 6px 0 0; width: 100%; } }

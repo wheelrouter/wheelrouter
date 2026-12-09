@@ -1,0 +1,140 @@
+.legal-page-shell {
+  background: #fff;
+  color: #1d1d23;
+  min-height: 100vh;
+  padding: 46px 24px 96px;
+}
+
+.legal-page {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.72;
+  margin: 0 auto;
+  max-width: 976px;
+  overflow-wrap: anywhere;
+}
+
+.legal-page-header {
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.legal-page h1 {
+  font-size: clamp(1.75rem, 2.4vw, 2.15rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.legal-page h2 {
+  font-size: 1.5rem;
+  font-weight: 520;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin: 36px 0 14px;
+}
+
+.legal-page h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.legal-page p {
+  margin: 16px 0;
+}
+
+.legal-page a {
+  color: inherit;
+  text-decoration-color: #8a8a92;
+  text-underline-offset: 3px;
+}
+
+.legal-page a:hover {
+  text-decoration-color: var(--brand-hover);
+}
+
+.legal-page a:focus-visible {
+  outline: 2px solid var(--brand-action);
+  outline-offset: 4px;
+}
+
+.legal-page section {
+  scroll-margin-top: 110px;
+}
+
+.legal-page .legal-page-updated {
+  color: #303037;
+  margin: 0 0 22px;
+}
+
+.legal-page-intro {
+  margin-bottom: 30px !important;
+}
+
+.legal-provider-table {
+  margin-top: 36px;
+  overflow-x: auto;
+}
+
+.legal-provider-table table {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: 100%;
+}
+
+.legal-provider-table caption {
+  font-weight: 600;
+  padding: 16px 0;
+  text-align: left;
+}
+
+.legal-provider-table td,
+.legal-provider-table th {
+  border-bottom: 1px solid #e8e8ec;
+  padding: 12px;
+  text-align: left;
+}
+
+.legal-page-contact {
+  border-top: 1px solid #e8e8ec;
+  margin-top: 48px;
+  padding-top: 8px;
+}
+
+.legal-page-footer-nav {
+  border-top: 1px solid #e8e8ec;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 42px;
+  padding-top: 22px;
+}
+
+.legal-page-footer-nav a {
+  color: #68686f;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.legal-page-footer-nav a[aria-current] {
+  color: var(--brand-link);
+}
+
+@media (max-width: 600px) {
+  .legal-page-shell {
+    padding: 32px 20px 64px;
+  }
+
+  .legal-page {
+    font-size: 15px;
+  }
+
+  .legal-page-header {
+    margin-bottom: 28px;
+  }
+
+  .legal-page h2 {
+    font-size: 1.3rem;
+  }
+}

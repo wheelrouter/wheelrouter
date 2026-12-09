@@ -1,0 +1,27 @@
+packages:
+  - 'packages/*'
+
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+  sharp: false
+  workerd: true
+scriptsPrependNodePath: true
+
+# Security fixes pinned within affected major versions. The legacy Drizzle
+# loader and Miniflare image adapter need narrow pre-1.0 compatibility updates.
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.0
+  'sharp@<0.35.4': 0.35.4
+  'postcss@>=8.0.0 <8.5.23': 8.5.23
+  'undici@>=7.0.0 <7.29.0': 7.29.0
+  'js-yaml@>=4.0.0 <4.3.2': 4.3.2
+  'nanoid@>=3.0.0 <3.3.18': 3.3.18
+  'browserslist@>=4.0.0 <4.28.7': 4.28.7
+  'baseline-browser-mapping@>=2.0.0 <2.11.0': 2.11.0
+  'fast-uri@>=3.0.0 <3.1.6': 3.1.6
+  'brace-expansion@>=5.0.0 <5.0.9': 5.0.9
+  'ip-address@>=10.0.0 <10.3.1': 10.3.1
+  'hono@>=4.0.0 <4.13.5': 4.13.5
+  '@hono/node-server@>=1.0.0 <1.19.15': 1.19.15
+  'qs@>=6.0.0 <6.16.0': 6.16.0

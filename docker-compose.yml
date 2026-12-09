@@ -1,0 +1,19 @@
+name: wheelrouter
+services:
+  postgres:
+    image: postgres:16
+    container_name: wheelrouter-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wheelrouter
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: postgres
+    ports:
+      - '127.0.0.1:55479:5432'
+    volumes:
+      - wheelrouter_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  wheelrouter_postgres_data:
+    # Preserve the existing physical volume until its data migration is verified.
+    name: ${WHEELROUTER_POSTGRES_VOLUME:-wheelrouter_postgres_data}

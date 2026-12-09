@@ -1,0 +1,12 @@
+{
+  "//": "HISTORICAL — not the current deployment path. Production runs on Cloudflare Workers; see wrangler.jsonc (worker `ai-gateway`, Hyperdrive-bound Postgres, https://ai-gateway.arthurcy1982.workers.dev). This file is kept because the Railway deploy is where predeploy SQL migrations were first proven to run inside the deploy container, and because scripts/check-deployment-readiness-contract.ts still asserts these values. Railway itself is inactive: the trial expired before `railway up` could create a deployment. Do not treat this as live infrastructure.",
+  "$schema": "https://railway.com/railway.schema.json",
+  "deploy": {
+    "healthcheckPath": "/api/readiness",
+    "healthcheckTimeout": 300,
+    "preDeployCommand": "node scripts/apply-sql-migrations.mjs",
+    "restartPolicyMaxRetries": 10,
+    "restartPolicyType": "ON_FAILURE",
+    "startCommand": "node .output/server/index.mjs"
+  }
+}

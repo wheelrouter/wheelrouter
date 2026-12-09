@@ -1,0 +1,31 @@
+/* Velocity identity: exact logo orange, contrast-safe controls, warm highlights. */
+:root {
+  --brand-orange: #f06424;
+  --brand-rgb: 240 100 36;
+  --brand-action: #c44812;
+  --brand-hover: #a83a0b;
+  --brand-link: #b43e0d;
+  --brand-strong: #88300b;
+  --brand-deep: #462a1d;
+  --brand-light: #ffa46f;
+  --brand-border: #efb18d;
+  --brand-soft: #ffe0cc;
+  --brand-tint: #fff0e5;
+  --brand-wash: #fff8f3;
+}
+
+:root.dark {
+  --brand-action: #c44812;
+  --brand-hover: #a83a0b;
+  --brand-link: #ffac7c;
+  --brand-strong: #ffd2b8;
+  --brand-deep: #2d201a;
+  --brand-light: #ffac7c;
+  --brand-border: #75452d;
+  --brand-soft: #493021;
+  --brand-tint: #35251d;
+  --brand-wash: #261e19;
+  --accent: var(--brand-tint);
+  --accent-foreground: #ffd2b8;
+  --ring: #ffac7c;
+}

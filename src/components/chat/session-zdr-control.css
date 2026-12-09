@@ -1,0 +1,106 @@
+.chat-session-zdr-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--background, #fff);
+  color: var(--foreground, #111827);
+}
+
+.chat-session-zdr-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.125rem;
+}
+
+.chat-session-zdr-copy strong {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.chat-session-zdr-copy span {
+  color: var(--muted-foreground, #6b7280);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+.chat-session-zdr-action {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-session-zdr-status {
+  color: var(--muted-foreground, #6b7280);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  white-space: nowrap;
+}
+
+.chat-session-zdr-switch {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.125rem;
+  background: var(--muted-foreground, #9ca3af);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.chat-session-zdr-switch[aria-checked="true"] {
+  background: var(--primary, #ea580c);
+}
+
+.chat-session-zdr-switch:focus-visible {
+  outline: 2px solid var(--ring, #f97316);
+  outline-offset: 2px;
+}
+
+.chat-session-zdr-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.chat-session-zdr-thumb {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 24%);
+  transform: translateX(0);
+  transition: transform 150ms ease;
+}
+
+.chat-session-zdr-switch[aria-checked="true"] .chat-session-zdr-thumb {
+  transform: translateX(1rem);
+}
+
+@media (max-width: 24rem) {
+  .chat-session-zdr-control {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .chat-session-zdr-action {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-session-zdr-switch,
+  .chat-session-zdr-thumb {
+    transition: none;
+  }
+}

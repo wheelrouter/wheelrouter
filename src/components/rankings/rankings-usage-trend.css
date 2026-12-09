@@ -1,0 +1,104 @@
+/*
+ * rankings-usage-trend.css — styles for the aggregate usage-over-time chart on
+ * the public /rankings page. The chart reuses the shared .activity-chart-*
+ * line/area/axis classes, but those reference --aa-* custom properties scoped to
+ * .activity-analytics (which does not wrap the rankings page). So we re-declare
+ * the handful of accent/hairline vars locally so the SVG renders correctly here.
+ */
+
+[data-rankings-usage-trend] {
+  --aa-accent: #625df5;
+  --aa-accent-tint: #eef0ff;
+  --aa-hairline: #e2e3e9;
+  --aa-muted: #6b6f7b;
+}
+
+.rankings-usage-trend-stats {
+  display: inline-flex;
+  gap: 20px;
+  margin: 0;
+}
+
+.rankings-usage-trend-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rankings-usage-trend-stats dt {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--aa-muted);
+}
+
+.rankings-usage-trend-stats dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: #1b1c22;
+  font-variant-numeric: tabular-nums;
+}
+
+.rankings-usage-trend-figure {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin: 14px 0 0;
+}
+
+.rankings-usage-trend-svg {
+  flex: 1 1 auto;
+  height: 160px;
+}
+
+.rankings-usage-trend-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 0 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--aa-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 34px;
+}
+
+.rankings-usage-trend-labels {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0 34px 0 8px;
+  font-size: 0.7rem;
+  color: var(--aa-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rankings-usage-trend-labels li {
+  flex: 1 1 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rankings-usage-trend-labels li:first-child {
+  text-align: left;
+}
+
+.rankings-usage-trend-labels li:last-child {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .rankings-usage-trend-stats {
+    gap: 14px;
+  }
+  .rankings-usage-trend-labels {
+    font-size: 0.62rem;
+  }
+}

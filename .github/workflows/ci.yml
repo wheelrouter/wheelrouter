@@ -1,0 +1,145 @@
+name: CI
+
+# Source verification only: no production environments, Secrets or publication.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - codex
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: wheelrouter
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d wheelrouter"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      # Disable cloud credential discovery even for packaging-only Worker checks.
+      CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: "false"
+      WRANGLER_SEND_METRICS: "false"
+      ENABLE_PRODUCTION_OPERATIONS: "false"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate CI test gates
+        run: node --import tsx scripts/ci/check-public-ci.ts
+
+      - name: Apply migrations to CI PostgreSQL
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/wheelrouter
+          MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/wheelrouter
+        run: node scripts/apply-sql-migrations.mjs
+
+      - name: Run unit tests
+        env:
+          WORKSPACE_INVITATION_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/wheelrouter
+        run: pnpm test
+
+      - name: Typecheck application and scripts
+        run: pnpm typecheck:all
+
+      - name: Build
+        env:
+          NODE_ENV: production
+        run: pnpm build
+
+      - name: Verify financial retention in isolated PostgreSQL
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/wheelrouter
+          FINANCIAL_RETENTION_TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/agw_financial_retention_test
+        run: |
+          node --input-type=module -e 'import { Client } from "pg"; const client = new Client({ connectionString: process.env.DATABASE_URL }); await client.connect(); try { await client.query("CREATE DATABASE agw_financial_retention_test"); } finally { await client.end(); }'
+          MIGRATION_DATABASE_URL="$FINANCIAL_RETENTION_TEST_DATABASE_URL" node scripts/apply-sql-migrations.mjs
+          pnpm financial-retention:smoke
+          TEST_DATABASE_URL="$FINANCIAL_RETENTION_TEST_DATABASE_URL" pnpm stream-cancellation:postgres
+
+      - name: Smoke production server against CI PostgreSQL
+        env:
+          BETTER_AUTH_URL: https://wheelrouter.example.com
+          BETTER_AUTH_SECRET: ci-only-better-auth-secret-32-chars
+          BYOK_ENCRYPTION_KEY: ci-only-byok-encryption-key-32-chars
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/wheelrouter
+          OBSERVABILITY_ENCRYPTION_KEY: ci-only-observability-key-32-chars
+          WORKSPACE_INVITATION_ENCRYPTION_KEY: ci-only-workspace-invite-key-32-chars
+        run: pnpm production-server:smoke
+
+      - name: Smoke cookie-only Chat against controlled provider
+        env:
+          BETTER_AUTH_URL: https://wheelrouter.example.com
+          BETTER_AUTH_SECRET: ci-only-better-auth-secret-32-chars
+          BYOK_ENCRYPTION_KEY: ci-only-byok-encryption-key-32-chars
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/wheelrouter
+          OBSERVABILITY_ENCRYPTION_KEY: ci-only-observability-key-32-chars
+          WORKSPACE_INVITATION_ENCRYPTION_KEY: ci-only-workspace-invite-key-32-chars
+          OPENAI_API_KEY: ci-controlled-provider-fixture-key
+        run: pnpm runtime-smokes:first-success-controlled-provider
+
+      - name: Check structured data placement
+        run: pnpm structured-data:check
+
+      - name: Check SQL migration runner coverage
+        run: pnpm migrations:runner:check
+
+      - name: Verify workspace role schema migration and rollback
+        env:
+          ROLE_SCHEMA_TEST_ADMIN_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/wheelrouter
+        run: node scripts/check-workspace-role-schema-migration.mjs
+
+      - name: Check dashboard source regressions
+        run: pnpm dashboard:check
+
+      - name: Build Cloudflare Worker
+        env:
+          NODE_ENV: production
+        run: pnpm build:cloudflare
+
+      - name: Validate Cloudflare Worker package without deploying
+        run: pnpm cloudflare:dry-run
+
+      - name: Enforce compressed Worker code budget
+        run: node --import tsx scripts/check-cloudflare-worker-size.ts
+
+      - name: Verify Node artifacts remain intact after Worker build
+        run: pnpm production-build-artifacts:check
+
+      - name: Check deterministic compatibility contracts
+        run: node --import tsx scripts/ci/check-source-contracts.ts

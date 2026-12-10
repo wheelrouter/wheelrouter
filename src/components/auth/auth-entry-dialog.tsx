@@ -121,6 +121,7 @@ export function AuthEntryDialog({ initialView }: { initialView: AuthView }) {
   async function socialSignIn(provider: 'github' | 'google' | 'wechat' | 'slack') {
     if (pending) return
     setError('')
+    setNotice('')
     setPending(true)
     try {
       const result = await authClient.signIn.social({
@@ -138,14 +139,19 @@ export function AuthEntryDialog({ initialView }: { initialView: AuthView }) {
   async function walletSignIn() {
     if (pending) return
     setError('')
+    setNotice('')
     setPending(true)
     try {
       await signInWithMetaMask()
       await navigate({ to: '/dashboard', hash: 'workspace-activity' })
     } catch (error) {
-      setError(isWalletSignInFailure(error)
-        ? error.reason === 'failed' && error.message !== 'failed' ? error.message : t(`authEntry.wallet.${error.reason}`)
-        : t('authEntry.error'))
+      if (isWalletSignInFailure(error) && error.reason === 'pending') {
+        setNotice(t('authEntry.wallet.pending'))
+      } else {
+        setError(isWalletSignInFailure(error)
+          ? error.reason === 'failed' && error.message !== 'failed' ? error.message : t(`authEntry.wallet.${error.reason}`)
+          : t('authEntry.error'))
+      }
     } finally {
       setPending(false)
     }

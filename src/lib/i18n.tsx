@@ -578,7 +578,7 @@ const messages: Record<Locale, Messages> = {
     "authEntry.wallet.rejected":
       "Wallet connection or signature was cancelled. You can try again.",
     "authEntry.wallet.pending":
-      "Open MetaMask to finish the pending connection or signature request.",
+      "MetaMask already has a connection or signature request waiting. Open the extension to approve or cancel it, then click MetaMask here again. Refreshing this page does not cancel wallet requests.",
     "authEntry.wallet.failed":
       "Wallet sign-in failed. Reconnect MetaMask and try again.",
     "authEntry.verifyEmail":
@@ -7394,7 +7394,7 @@ const messages: Record<Locale, Messages> = {
       "请使用已安装 MetaMask 的浏览器，或在 MetaMask 应用的浏览器中打开此页面。",
     "authEntry.wallet.rejected": "已取消钱包连接或签名，你可以重新尝试。",
     "authEntry.wallet.pending":
-      "请打开 MetaMask，完成正在等待的连接或签名请求。",
+      "MetaMask 已有待处理的连接或签名请求。请打开扩展确认或取消，再点击这里的 MetaMask 重试。刷新网页不会取消钱包里的请求。",
     "authEntry.wallet.failed": "钱包登录失败，请重新连接 MetaMask 后重试。",
     "authEntry.verifyEmail": "请查看邮件并验证邮箱，然后登录。",
     "common.createAccount": "创建账号",

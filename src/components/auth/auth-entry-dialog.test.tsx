@@ -137,6 +137,19 @@ describe('auth entry dialog', () => {
     expect(mocks.navigate).not.toHaveBeenCalled()
     expect(container.querySelector('[role=alert]')).not.toBeNull()
   })
+  it('shows pending wallet approval as recoverable guidance and permits explicit retry', async () => {
+    mocks.wallet.mockRejectedValueOnce(Object.assign(new Error('pending'), { reason: 'pending' }))
+    await render('signIn')
+    const wallet = () => container.querySelector<HTMLButtonElement>('[aria-label*="MetaMask"]')!
+    await act(async () => wallet().click())
+    expect(container.querySelector('[role=status]')?.textContent).toBe('authEntry.wallet.pending')
+    expect(container.querySelector('[role=alert]')).toBeNull()
+    expect(wallet().disabled).toBe(false)
+    expect(mocks.navigate).not.toHaveBeenCalled()
+    await act(async () => wallet().click())
+    expect(container.querySelector('[role=status]')).toBeNull()
+    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/dashboard', hash: 'workspace-activity' })
+  })
   it('enables Google from runtime configuration even when the build-time list is empty', async () => {
     mocks.runtimeProviders.mockResolvedValue(['google'])
     await render()

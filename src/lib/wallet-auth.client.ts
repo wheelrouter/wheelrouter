@@ -27,11 +27,55 @@ async function getMetaMask(): Promise<EthereumProvider> {
   })
 }
 
-export async function signInWithMetaMask() {
+let activeSignIn: Promise<void> | undefined
+
+export function signInWithMetaMask(): Promise<void> {
+  // Dialogs can remount while an extension approval is open. Keep one login
+  // flow for this page instead of competing for a second wallet request.
+  if (activeSignIn) return activeSignIn
+  activeSignIn = performWalletSignIn().finally(() => { activeSignIn = undefined })
+  return activeSignIn
+}
+
+function walletErrorCode(error: unknown): unknown {
+  if (!error || typeof error !== 'object') return undefined
+  if ('code' in error) return error.code
+  if ('data' in error && error.data && typeof error.data === 'object'
+    && 'originalError' in error.data) return walletErrorCode(error.data.originalError)
+  return undefined
+}
+
+function hasAccounts(value: unknown): value is string[] {
+  return Array.isArray(value) && value.length > 0
+    && value.every(account => typeof account === 'string')
+}
+
+async function readAuthorizedAccounts(provider: EthereumProvider): Promise<unknown> {
+  try {
+    return await provider.request({ method: 'eth_accounts' })
+  } catch (error) {
+    // Older injected providers may not implement the read-only probe.
+    if ([-32601, 4200].includes(Number(walletErrorCode(error)))) return []
+    throw error
+  }
+}
+
+async function performWalletSignIn() {
   try {
     const provider = await getMetaMask()
-    const accounts = await provider.request({ method: 'eth_requestAccounts' })
-    if (!Array.isArray(accounts) || typeof accounts[0] !== 'string') throw new WalletSignInError('failed')
+    let accounts = await readAuthorizedAccounts(provider)
+    if (!hasAccounts(accounts)) {
+      try {
+        accounts = await provider.request({ method: 'eth_requestAccounts' })
+      } catch (error) {
+        if (walletErrorCode(error) !== -32002) throw error
+        // The other pending connect request may already have been approved.
+        // Probe once; never loop or synthesize a signature/approval.
+        accounts = await readAuthorizedAccounts(provider)
+        if (!hasAccounts(accounts)) throw new WalletSignInError('pending')
+      }
+    }
+    if (!hasAccounts(accounts)) throw new WalletSignInError('failed')
     const walletAddress = getAddress(accounts[0])
     const chainId = 1
     const challenge = await authClient.siwe.nonce({ walletAddress, chainId })
@@ -51,7 +95,7 @@ export async function signInWithMetaMask() {
     authClient.$store.notify('$sessionSignal')
   } catch (error) {
     if (error instanceof WalletSignInError) throw error
-    const code = error && typeof error === 'object' && 'code' in error ? error.code : undefined
+    const code = walletErrorCode(error)
     throw new WalletSignInError(code === 4001 ? 'rejected' : code === -32002 ? 'pending' : 'failed')
   }
 }

@@ -26,7 +26,7 @@ describe('MetaMask browser-origin request contract', () => {
     'keeps nonce, SIWE message, and verify on the browser origin %s',
     async (origin) => {
       const walletRequest = vi.fn(async ({ method }: { method: string }) =>
-        method === 'eth_requestAccounts' ? [address] : '0xfixture-signature',
+        method === 'eth_accounts' ? [] : method === 'eth_requestAccounts' ? [address] : '0xfixture-signature',
       )
       const actualWindow = window
       vi.stubGlobal(
@@ -62,6 +62,7 @@ describe('MetaMask browser-origin request contract', () => {
         chainId: 1,
       })
       expect(walletRequest.mock.calls.map(([input]) => input.method)).toEqual([
+        'eth_accounts',
         'eth_requestAccounts',
         'personal_sign',
       ])
@@ -102,7 +103,7 @@ describe('MetaMask browser-origin request contract', () => {
       'http://localhost:3000/api/auth/siwe/nonce',
     )
     expect(walletRequest.mock.calls.map(([input]) => input.method)).toEqual([
-      'eth_requestAccounts',
+      'eth_accounts',
     ])
   })
 })
